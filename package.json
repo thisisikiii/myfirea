@@ -1,0 +1,22 @@
+{
+  "name": "myfi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom Preact WebUI for the QC03 MiFi (MIFI.V2.2.3) with an SMS inbox",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "VITE_MOCK=1 vite",
+    "dev:device": "DEVICE=http://192.168.100.1 vite",
+    "build": "vite build",
+    "build:demo": "VITE_MOCK=1 vite build --outDir dist-demo",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^8.4.0"
+  }
+}
