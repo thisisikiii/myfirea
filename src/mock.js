@@ -41,7 +41,8 @@ export default async function mock(path, method, body) {
     case '/api/sms/list': return { total: state.sms.length, unread: state.sms.filter((m) => !m.read).length, messages: state.sms };
     case '/api/sms/read': state.sms.forEach((m) => body.ids.includes(m.id) && (m.read = 1)); return { result: 0 };
     case '/api/sms/delete': state.sms = state.sms.filter((m) => !body.ids.includes(m.id)); return { result: 0 };
-    case '/api/login': case '/api/logout': case '/api/reboot': case '/api/reset': case '/api/wifi/set': return { result: 0 };
+    case '/api/login/credentials/verify': return 0; // -1 = wrong; any other value = ok
+    case '/api/logout': case '/api/reboot': case '/api/reset': case '/api/wifi/set': return { result: 0 };
     default: { const e = new Error('Not found'); e.status = 404; throw e; }
   }
 }

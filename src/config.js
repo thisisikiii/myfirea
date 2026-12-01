@@ -2,14 +2,15 @@
 
 export const POLL_MS = 5000;
 
-// Login flow of the stock WEBUI.2.0.1.
-// VERIFY against js/modules/auth.js in the backup zip
-// (qc03-webui-backup-WEBUI.2.0.1-2026-12-01.zip) before installing on the device.
-// Only the path and body builder should need changing.
+// Login flow of the stock WEBUI.2.0.1 (verified from js/modules/auth.js via REA, 2026-12-01).
+// verify returns a bare integer as text: -1 = wrong credentials, any other value = ok.
+// There is no HTTP session: the stock UI sets no cookie/token and gates access only with
+// sessionStorage client-side, so /api/* is open at the transport. logout clears client state.
 export const LOGIN = {
-  path: '/api/login',
+  path: '/api/login/credentials/verify',
   logoutPath: '/api/logout',
   body: (username, password) => ({ username, password }),
+  ok: (r) => Number(r) !== -1, // r is the parsed integer response
 };
 
 // SMS endpoints. These do NOT exist on stock firmware MIFI.V2.2.3; they are

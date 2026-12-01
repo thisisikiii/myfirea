@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { api } from '../api.js';
+import { LOGIN } from '../config.js';
 
 export default function Login({ onDone }) {
   const [u, setU] = useState('admin');
@@ -13,7 +14,7 @@ export default function Login({ onDone }) {
     setBusy(true); setErr('');
     try {
       const r = await api.login(u, p);
-      if (r && (r.result === -1 || r.success === false || r.code > 0)) throw new Error('Wrong username or password');
+      if (!LOGIN.ok(r)) throw new Error('Wrong username or password');
       onDone();
     } catch (e2) { setErr(e2.message); } finally { setBusy(false); }
   };
