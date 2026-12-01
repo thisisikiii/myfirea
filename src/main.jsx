@@ -50,7 +50,7 @@ function App() {
   return (
     <div class="shell">
       <aside class="nav">
-        <div class="brand"><span class="logo">MyFi</span><span class="muted sm">QC03</span></div>
+        <div class="brand"><span class="logo">MyFirea</span><span class="muted sm">QC03</span></div>
         <nav>
           {Object.entries(ROUTES).map(([k, r]) => (
             <a key={k} href={`#/${k}`} class={route === k ? 'active' : ''} aria-current={route === k ? 'page' : undefined}>

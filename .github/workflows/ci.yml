@@ -33,16 +33,16 @@ jobs:
         run: |
           size=$(du -sk dist | cut -f1); echo "dist = ${size} KB"
           [ "$size" -le 150 ] || { echo "::error::dist exceeds 150 KB budget"; exit 1; }
-      - run: cd dist && zip -qr ../myfi-dist.zip .
+      - run: cd dist && zip -qr ../myfirea-dist.zip .
       - uses: actions/upload-artifact@v4
-        with: { name: myfi-dist, path: myfi-dist.zip }
+        with: { name: myfirea-dist, path: myfirea-dist.zip }
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with: { path: dist-demo }
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
-        with: { files: myfi-dist.zip }
+        with: { files: myfirea-dist.zip }
 
   pages:
     if: github.ref == 'refs/heads/main'

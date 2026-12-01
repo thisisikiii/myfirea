@@ -31,7 +31,7 @@ and holds a lock so concurrent requests can't interleave on the AT port.
    - **lighttpd / mini_httpd / uhttpd / boa**: add a CGI alias so `/api/sms/` runs the script.
    - **Vendor binary that owns all of `/api/*`** (likely on this device): run the CGI under
      `busybox httpd -p 127.0.0.1:8081`. Then either add a proxy rule if the server supports one,
-     or serve MyFi from a second port. We'll decide after looking at the server.
-3. Copy the script to `/data/myfi/cgi-bin/`, set `MYFI_AT_PORT`, and test with `curl http://192.168.100.1/api/sms/list`.
+     or serve MyFirea from a second port. We'll decide after looking at the server.
+3. Copy the script to `/data/myfirea/cgi-bin/`, set `MYFIREA_AT_PORT`, and test with `curl http://192.168.100.1/api/sms/list`.
 
 Known v1 limits: UCS2 (emoji or non-Latin text) and multipart SMS are not decoded yet.

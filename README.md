@@ -1,11 +1,11 @@
-# MyFi: custom WebUI for the QC03 MiFi
+# MyFirea: custom WebUI for the QC03 MiFi
 
 A Preact + Vite rebuild of the stock `WEBUI.2.0.1` dashboard for the QC03 4G MiFi
 (firmware `MIFI.V2.2.3`). It adds an **SMS inbox**. The design follows
 [designspells.com](https://designspells.com): a warm paper-white base, text-first cards and small
 micro-interactions (spring toggles, staggered signal bars, popping badges).
 
-| | Stock UI | MyFi |
+| | Stock UI | MyFirea |
 |---|---|---|
 | Size on flash | ~620 KB (61 files, 157 KB icon font) | **~52 KB** (3 files) |
 | Pages | Home, Mobile, Wi-Fi, System | Home, Mobile, Wi-Fi, **SMS**, System |
@@ -30,7 +30,7 @@ scripts/rollback.sh        # restores the stock UI at any time
 ```
 
 `install.sh` swaps the webroot atomically if it's writable. If the webroot is read-only,
-it bind-mounts `/data/myfi/www` over it, and a reboot then brings back the stock UI by itself.
+it bind-mounts `/data/myfirea/www` over it, and a reboot then brings back the stock UI by itself.
 
 ## SMS
 
@@ -52,5 +52,5 @@ device's HTTP server.
 
 ## CI / deploy
 
-`.github/workflows/ci.yml` builds on every push, attaches `myfi-dist.zip` to tagged releases,
+`.github/workflows/ci.yml` builds on every push, attaches `myfirea-dist.zip` to tagged releases,
 and deploys the **mock demo** to GitHub Pages.

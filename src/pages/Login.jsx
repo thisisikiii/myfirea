@@ -22,7 +22,7 @@ export default function Login({ onDone }) {
   return (
     <div class="login">
       <form class="card login-card" onSubmit={submit}>
-        <div class="logo">MyFi</div>
+        <div class="logo">MyFirea</div>
         <p class="muted">Sign in to your QC03 hotspot</p>
         <label>Username<input class="input" autocomplete="username" value={u} onInput={(e) => setU(e.currentTarget.value)} /></label>
         <label>Password<input class="input" type="password" autocomplete="current-password" value={p} onInput={(e) => setP(e.currentTarget.value)} /></label>

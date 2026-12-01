@@ -1,5 +1,5 @@
 #!/bin/sh
-# MyFi SMS API — reference CGI for the QC03 (BusyBox sh). Reads SMS from the
+# MyFirea SMS API — reference CGI for the QC03 (BusyBox sh). Reads SMS from the
 # LTE modem with AT commands and returns JSON matching docs/SMS_API.md.
 #
 #   GET  /api/sms/list            -> {"total":N,"unread":N,"messages":[...]}
@@ -7,10 +7,10 @@
 #   POST /api/sms/delete {"ids":[1,2]}
 #
 # Device-specific values (confirm with `ls /dev` and docs/ADB_ACCESS.md):
-AT_PORT="${MYFI_AT_PORT:-/dev/smd8}"   # Qualcomm MDM: often /dev/smd8, /dev/smd11 or /dev/ttyUSB2
-AT_TIMEOUT="${MYFI_AT_TIMEOUT:-3}"
-LOCK=/tmp/myfi-at.lock
-LOG=/tmp/myfi-sms.log
+AT_PORT="${MYFIREA_AT_PORT:-/dev/smd8}"   # Qualcomm MDM: often /dev/smd8, /dev/smd11 or /dev/ttyUSB2
+AT_TIMEOUT="${MYFIREA_AT_TIMEOUT:-3}"
+LOCK=/tmp/myfirea-at.lock
+LOG=/tmp/myfirea-sms.log
 # Limitation (v1): text mode + GSM charset. UCS2 (emoji / non-Latin) and
 # multipart concatenation are not decoded yet; parts arrive as separate messages.
 
@@ -62,8 +62,8 @@ case "$REQUEST_METHOD $route" in
       id!="" { text = (text=="" ? $0 : text "\001" $0) }
       function emit(){ sub(/\001+$/,"",text); text=esc(text); gsub(/\001/,"\\n",text); out = out (cnt++ ? "," : "") "{\"id\":" id ",\"from\":\"" esc(from) "\",\"time\":\"" esc(ts) "\",\"text\":\"" text "\",\"read\":" (st ~ /UNREAD/ ? 0 : 1) "}"; if (st ~ /UNREAD/) un++; id="" }
       END { printf "{\"total\":%d,\"unread\":%d,\"messages\":[%s]}", cnt, un, out }
-    ' > /tmp/myfi-sms.json
-    reply "200 OK" "$(cat /tmp/myfi-sms.json)"
+    ' > /tmp/myfirea-sms.json
+    reply "200 OK" "$(cat /tmp/myfirea-sms.json)"
     ;;
   "POST "*/sms/read)
     # Text-mode modems mark messages read when listed/read; AT+CMGR does it explicitly.

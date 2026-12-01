@@ -2,7 +2,7 @@
 # Shared helpers for backup/install/rollback. Runs on YOUR PC, talks to the MiFi over ADB.
 set -Eeuo pipefail
 
-log()  { printf '\033[1;34m[myfi]\033[0m %s\n' "$*"; }
+log()  { printf '\033[1;34m[myfirea]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[warn]\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31m[fail]\033[0m %s\n' "$*" >&2; exit 1; }
 trap 'die "line $LINENO: $BASH_COMMAND"' ERR
@@ -30,9 +30,9 @@ require_device() {
 find_webroot() {
   if [ -n "${WEBROOT:-}" ]; then echo "$WEBROOT"; return; fi
   local hit
-  hit="$(dsh "grep -rl --include=index.html 'gen1-subnav-bootstrap\|MyFi · QC03' / 2>/dev/null | grep -v '^/proc' | head -n1" || true)"
+  hit="$(dsh "grep -rl --include=index.html 'gen1-subnav-bootstrap\|MyFirea · QC03' / 2>/dev/null | grep -v '^/proc' | head -n1" || true)"
   [ -n "$hit" ] || die "Could not locate the WebUI webroot. Re-run with WEBROOT=/path/to/www"
   dirname "$hit"
 }
 
-is_writable() { dsh "touch '$1/.myfi_w' 2>/dev/null && rm -f '$1/.myfi_w'" >/dev/null 2>&1; }
+is_writable() { dsh "touch '$1/.myfirea_w' 2>/dev/null && rm -f '$1/.myfirea_w'" >/dev/null 2>&1; }

@@ -1,5 +1,5 @@
 {
-  "name": "myfi",
+  "name": "myfirea",
   "version": "1.0.0",
   "private": true,
   "description": "Custom Preact WebUI for the QC03 MiFi (MIFI.V2.2.3) with an SMS inbox",

@@ -22,7 +22,7 @@ export default async function mock(path, method, body) {
   state.rx += Math.round(Math.random() * 400_000);
   state.tx += Math.round(Math.random() * 90_000);
   switch (path) {
-    case '/api/device/info': return { model: 'QC03', imei: '860000000000000', serialno: 'demo0001', mac: 'A0:56:F9:00:00:01', auth: '1', firmware_version: 'MIFI.V2.2.3', hw_version: '--', webui_version: 'MYFI.1.0.0' };
+    case '/api/device/info': return { model: 'QC03', imei: '860000000000000', serialno: 'demo0001', mac: 'A0:56:F9:00:00:01', auth: '1', firmware_version: 'MIFI.V2.2.3', hw_version: '--', webui_version: 'MYFIREA.1.0.0' };
     case '/api/battery/info': return { capacity: '86', status: 'Discharging', health: 'Good', enable: '1', voltage: '4012' };
     case '/api/device/uptime': return { uptime: Math.round((Date.now() - state.start) / 1000) };
     case '/api/network/info': return { ps_status: '1', rat: 'LTE', mcc: '510', mnc: '11', rsrp: s(sig), rsrq: '-11', rssi: s(sig + 22), sinr: '6', band: '1', data_enable: s(state.data), data_status: s(state.data), operator: 'XL Axiata', signal: sig > -95 ? 3 : 2, wan_ip: '10.120.33.7' };
@@ -33,7 +33,7 @@ export default async function mock(path, method, body) {
     case '/api/wifi/toggle/set': state.wifi = body.wifi_enable; return { result: 0 };
     case '/api/usb/toggle/get': return { usb_enable: state.usb };
     case '/api/usb/toggle/set': state.usb = body.usb_enable; return { result: 0 };
-    case '/api/wifi/info': return { ssid: 'myfi-demo', password: 'demo-pass', status: state.wifi, channel: 6, network_mode: 4, psk_type: 2, connected_num: 2, max_sta_num: 10, band_width: 1, country_code: 'ID', tcp_nat_timer: 300, udp_nat_timer: 60, isolation: 0, power: 100, ssid_broadcast: 1 };
+    case '/api/wifi/info': return { ssid: 'myfirea-demo', password: 'demo-pass', status: state.wifi, channel: 6, network_mode: 4, psk_type: 2, connected_num: 2, max_sta_num: 10, band_width: 1, country_code: 'ID', tcp_nat_timer: 300, udp_nat_timer: 60, isolation: 0, power: 100, ssid_broadcast: 1 };
     case '/api/network/devices': return { devices: { 0: { name: 'laptop', ip: '192.168.100.166', mac: 'B4:8C:9D:00:00:01' }, 1: { name: 'phone', ip: '192.168.100.120', mac: '3C:22:FB:00:00:02' } }, count: 2 };
     case '/api/traffic/usage': return { tx_bytes: s(state.tx), rx_bytes: s(state.rx), connected_time: s(Math.round((Date.now() - state.start) / 1000)) };
     case '/api/traffic/settings/get': return { enable: 1, bill_date: 1, total_limit_usage: 50 };
