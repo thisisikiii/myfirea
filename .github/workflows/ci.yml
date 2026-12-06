@@ -6,23 +6,41 @@ on:
     tags: ['v*']
   pull_request:
 
+# Read-only by default; each job asks only for what it needs.
 permissions:
-  contents: write   # release assets
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Stages: 1 prereq checks -> 2 build and verify the WebUI bundle (the "image" for the device) and 3 validate
+# -> GitHub Pages demo. There is no prod deploy: the bundle goes to the MyFi device by hand (no ADB from CI).
 jobs:
-  build:
+  prereq:
+    name: 1 prereq checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret scan (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 dir /repo --no-banner --redact
+      - name: Workflow lint (actionlint)
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
+
+  build:
+    name: 2-3 build, verify and validate
+    needs: prereq
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # release assets on v* tags
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - name: Dependency audit (fail on critical in production deps)
+        run: npm audit --omit=dev --audit-level=critical
       - run: npm run build
       - run: npm run build:demo
       - name: Lint shell scripts
@@ -48,6 +66,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     steps:
       - id: deploy
