@@ -54,7 +54,7 @@ jobs:
       - run: cd dist && zip -qr ../myfirea-dist.zip .
       - uses: actions/upload-artifact@v4
         with: { name: myfirea-dist, path: myfirea-dist.zip }
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with: { path: dist-demo }
       - name: Attach to release
