@@ -52,7 +52,7 @@ jobs:
           size=$(du -sk dist | cut -f1); echo "dist = ${size} KB"
           [ "$size" -le 150 ] || { echo "::error::dist exceeds 150 KB budget"; exit 1; }
       - run: cd dist && zip -qr ../myfirea-dist.zip .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: myfirea-dist, path: myfirea-dist.zip }
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
